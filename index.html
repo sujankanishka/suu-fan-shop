@@ -72,5 +72,45 @@
   </main>
 
   <footer><a class="brand" href="#"><span class="brand-mark">S</span><span>SUU <b>FAN SHOP</b></span></a><p>Made for the Sujan Live community ❤️</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+async function loadProducts() {
+  const { data, error } = await supabaseClient
+    .from('products')
+    .select('*')
+    .eq('active', true)
+    .order('id');
+
+  if (error) {
+    console.error('Products loading error:', error);
+    return;
+  }
+
+  const grid = document.querySelector('.product-grid');
+  grid.innerHTML = '';
+
+  data.forEach(product => {
+    grid.innerHTML += `
+      <article class="product">
+        <div class="product-art">📦</div>
+        <div class="product-info">
+          <span class="tag">REWARD</span>
+          <h3>${product.name}</h3>
+          <p class="price">RS ${Number(product.rupee_price).toLocaleString()}</p>
+          <div class="coin-price">🪙 ${Number(product.coin_price).toLocaleString()} SUU COIN</div>
+        </div>
+      </article>
+    `;
+  });
+}
+
+loadProducts();
+</script>
 </body>
 </html>
