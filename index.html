@@ -1,116 +1,239 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Suu Fan Shop — turn your Suu Live watch time into rewards.">
+  <meta name="description" content="SUU FAN SHOP - Sujan Live Community Rewards Store">
   <title>SUU FAN SHOP | Watch. Earn. Redeem.</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
   <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">S</span><span>SUU <b>FAN SHOP</b></span></a>
-    <nav><a href="#shop">Shop</a><a href="#how">How it works</a><a href="#account">My account</a></nav>
+    <a class="brand" href="#">
+      <span class="brand-mark">S</span>
+      <span>SUU <b>FAN SHOP</b></span>
+    </a>
+
+    <nav>
+      <a href="#shop">Shop</a>
+      <a href="#how">How it works</a>
+      <a href="#account">My account</a>
+    </nav>
+
     <a class="coin-pill" href="#account">🪙 SUU COIN</a>
   </header>
 
   <main>
+
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">THE OFFICIAL SUU LIVE COMMUNITY REWARDS STORE</p>
-        <h1>Watch more.<br><span>Earn SUU COIN.</span><br>Get rewards.</h1>
-        <p class="intro">Enjoy Suu Live, collect SUU COIN and exchange your coins for real products.</p>
-        <a class="primary-btn" href="#shop">Explore rewards <span>→</span></a>
+
+        <h1>
+          Watch more.<br>
+          <span>Earn SUU COIN.</span><br>
+          Get rewards.
+        </h1>
+
+        <p class="intro">
+          Enjoy Suu Live, collect SUU COIN and exchange your coins for real products.
+        </p>
+
+        <a class="primary-btn" href="#shop">
+          Explore rewards <span>→</span>
+        </a>
       </div>
+
       <div class="hero-card">
         <div class="coin-icon">🪙</div>
         <p class="muted">YOUR REWARD CURRENCY</p>
         <h2>SUU COIN</h2>
-        <p class="tiny">Points balance and redemption will be connected to Streamlabs after API access is verified.</p>
+        <p class="tiny">
+          Your rewards and product redemption will be connected to your account.
+        </p>
       </div>
     </section>
 
     <section class="shop-section" id="shop">
+
       <div class="section-heading">
-        <div><p class="eyebrow">REWARDS COLLECTION</p><h2>Shop all rewards</h2></div>
-        <span class="count">2 PRODUCTS</span>
+        <div>
+          <p class="eyebrow">REWARDS COLLECTION</p>
+          <h2>Shop all rewards</h2>
+        </div>
+
+        <span class="count" id="product-count">LOADING...</span>
       </div>
-      <div class="product-grid">
-        <article class="product">
-          <div class="product-art power">🔋</div>
-          <div class="product-info"><span class="tag">POPULAR</span><h3>Power Bank</h3><p class="price">RS 2,800</p><div class="coin-price">🪙 2,800 SUU COIN</div></div>
-        </article>
-        <article class="product">
-          <div class="product-art glass">📱</div>
-          <div class="product-info"><span class="tag">PHONE ACCESSORY</span><h3>Tempered Glass</h3><p class="price">RS 350</p><div class="coin-price">🪙 350 SUU COIN</div></div>
-        </article>
-        <article class="product">
-          <div class="product-art cover">🛡️</div>
-          <div class="product-info"><span class="tag">PHONE ACCESSORY</span><h3>Back Cover</h3><p class="price">RS 450</p><div class="coin-price">🪙 450 SUU COIN</div></div>
-        </article>
-        <article class="product">
-          <div class="product-art handsfree">🎧</div>
-          <div class="product-info"><span class="tag">AUDIO</span><h3>Handsfree</h3><p class="price">RS 2,500</p><div class="coin-price">🪙 2,500 SUU COIN</div></div>
-        </article>
+
+      <div class="product-grid" id="product-grid">
+        <p class="note">Loading products...</p>
       </div>
-      <p class="note">Product images, stock availability and exact phone-model options can be added from the shop admin setup later.</p>
+
+      <p class="note" id="product-message">
+        Products and availability are updated from our shop database.
+      </p>
+
     </section>
 
     <section class="how-section" id="how">
-      <p class="eyebrow">SIMPLE REWARDS</p><h2>How it works</h2>
+      <p class="eyebrow">SIMPLE REWARDS</p>
+      <h2>How it works</h2>
+
       <div class="steps">
-        <div><span>01</span><h3>Watch Suu Live</h3><p>Join the live community and earn coins through the configured Streamlabs loyalty system.</p></div>
-        <div><span>02</span><h3>Collect SUU COIN</h3><p>Your verified coin balance will appear in your account once the integration is connected.</p></div>
-        <div><span>03</span><h3>Redeem rewards</h3><p>Choose a product and submit your delivery details when redemption is enabled.</p></div>
+        <div>
+          <span>01</span>
+          <h3>Watch Suu Live</h3>
+          <p>Join the live community and earn coins through the configured loyalty system.</p>
+        </div>
+
+        <div>
+          <span>02</span>
+          <h3>Collect SUU COIN</h3>
+          <p>Your verified coin balance will appear in your account after integration.</p>
+        </div>
+
+        <div>
+          <span>03</span>
+          <h3>Redeem rewards</h3>
+          <p>Choose a product and submit your delivery details when redemption is enabled.</p>
+        </div>
       </div>
     </section>
 
     <section class="account-section" id="account">
-      <div><p class="eyebrow">MEMBER AREA</p><h2>Your rewards, in one place.</h2><p>Customer login, live coin balance, redemption and delivery tracking will be activated in the next development stage.</p></div>
+      <div>
+        <p class="eyebrow">MEMBER AREA</p>
+        <h2>Your rewards, in one place.</h2>
+        <p>
+          Customer login, live coin balance, redemption and delivery tracking
+          will be activated in the next development stage.
+        </p>
+      </div>
+
       <span class="coming">ACCOUNT FEATURES COMING NEXT</span>
     </section>
+
   </main>
 
-  <footer><a class="brand" href="#"><span class="brand-mark">S</span><span>SUU <b>FAN SHOP</b></span></a><p>Made for the Sujan Live community ❤️</p></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
-<script>
-const supabaseClient = supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
+  <footer>
+    <a class="brand" href="#">
+      <span class="brand-mark">S</span>
+      <span>SUU <b>FAN SHOP</b></span>
+    </a>
 
-async function loadProducts() {
-  const { data, error } = await supabaseClient
-    .from('products')
-    .select('*')
-    .eq('active', true)
-    .order('id');
+    <p>Made for the Sujan Live community ❤️</p>
+  </footer>
 
-  if (error) {
-    console.error('Products loading error:', error);
-    return;
-  }
+  <!-- Supabase connection -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
 
-  const grid = document.querySelector('.product-grid');
-  grid.innerHTML = '';
+  <script>
+    const grid = document.getElementById("product-grid");
+    const count = document.getElementById("product-count");
+    const message = document.getElementById("product-message");
 
-  data.forEach(product => {
-    grid.innerHTML += `
-      <article class="product">
-        <div class="product-art">📦</div>
-        <div class="product-info">
-          <span class="tag">REWARD</span>
-          <h3>${product.name}</h3>
-          <p class="price">RS ${Number(product.rupee_price).toLocaleString()}</p>
-          <div class="coin-price">🪙 ${Number(product.coin_price).toLocaleString()} SUU COIN</div>
-        </div>
-      </article>
-    `;
-  });
-}
+    async function loadProducts() {
+      try {
+        if (!window.supabase || !window.supabase.createClient) {
+          throw new Error("Supabase library could not load.");
+        }
 
-loadProducts();
-</script>
+        if (
+          typeof SUPABASE_URL === "undefined" ||
+          typeof SUPABASE_ANON_KEY === "undefined"
+        ) {
+          throw new Error("Supabase configuration is missing.");
+        }
+
+        const client = window.supabase.createClient(
+          SUPABASE_URL,
+          SUPABASE_ANON_KEY
+        );
+
+        const { data, error } = await client
+          .from("products")
+          .select("id, name, description, coin_price, rupee_price, stock, image_url")
+          .eq("active", true)
+          .order("id", { ascending: true });
+
+        if (error) {
+          throw error;
+        }
+
+        grid.replaceChildren();
+
+        count.textContent = data.length + " PRODUCTS";
+
+        if (data.length === 0) {
+          grid.textContent = "No products available right now.";
+          message.textContent = "Please check again later.";
+          return;
+        }
+
+        data.forEach((product) => {
+          const card = document.createElement("article");
+          card.className = "product";
+
+          const art = document.createElement("div");
+          art.className = "product-art";
+          art.textContent = "📦";
+
+          const info = document.createElement("div");
+          info.className = "product-info";
+
+          const tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = "REWARD";
+
+          const title = document.createElement("h3");
+          title.textContent = product.name;
+
+          const price = document.createElement("p");
+          price.className = "price";
+          price.textContent =
+            "RS " + Number(product.rupee_price).toLocaleString();
+
+          const coin = document.createElement("div");
+          coin.className = "coin-price";
+          coin.textContent =
+            "🪙 " + Number(product.coin_price).toLocaleString() + " SUU COIN";
+
+          info.append(tag, title, price, coin);
+
+          if (Number(product.stock) <= 0) {
+            const stock = document.createElement("p");
+            stock.className = "note";
+            stock.textContent = "Out of stock";
+            info.appendChild(stock);
+          }
+
+          card.append(art, info);
+          grid.appendChild(card);
+        });
+
+        message.textContent =
+          "Products and availability are updated from our shop database.";
+
+      } catch (error) {
+        console.error("Products loading error:", error);
+
+        grid.replaceChildren();
+
+        count.textContent = "0 PRODUCTS";
+        grid.textContent =
+          "Unable to load products. Please try again later.";
+
+        message.textContent =
+          "Shop connection error. Please contact the shop administrator.";
+      }
+    }
+
+    loadProducts();
+  </script>
+
 </body>
 </html>
