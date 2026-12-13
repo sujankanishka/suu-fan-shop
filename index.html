@@ -402,16 +402,26 @@ authForm.addEventListener("submit", async (event) => {
       const name = authName.value.trim();
 
       const { data, error } = await authClient.auth.signUp({
-        email,
-        password,
-        options: {
-          data: {
-            display_name: name
-          }
-        }
-      });
+  email,
+  password,
+  options: {
+    data: {
+      display_name: name
+    }
+  }
+});
 
-      if (error) throw error;
+if (error) throw error;
+
+if (
+  data.user &&
+  data.user.identities &&
+  data.user.identities.length === 0
+) {
+  throw new Error(
+    "This email is already registered. Please login instead."
+  );
+}
 
       if (data.session) {
         showMessage("Account created successfully!", true);
