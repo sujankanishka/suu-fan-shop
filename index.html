@@ -447,11 +447,13 @@ async function updateMemberPanel(session) {
     authForm.hidden = false;
     authSwitch.hidden = false;
     return;
+    document.getElementById("forgot-password").hidden = false;
   }
 
   authForm.hidden = true;
   authSwitch.hidden = true;
   memberPanel.hidden = false;
+  document.getElementById("forgot-password").hidden = true;
 
   document.getElementById("member-email").textContent =
     session.user.email || "";
