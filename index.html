@@ -128,6 +128,9 @@
     </form>
 
     <p id="auth-message" role="status"></p>
+    <button type="button" id="forgot-password">
+  Forgot Password?
+</button>
 
     <p id="auth-switch">
       Already have an account?
@@ -350,6 +353,30 @@ function setLoginMode(login) {
 authToggle.addEventListener("click", () => {
   setLoginMode(!loginMode);
 });
+  
+document.getElementById("forgot-password").addEventListener("click", async () => {
+  const email = authEmail.value.trim();
+
+  if (!email) {
+    showMessage("Please enter your email address first.");
+    authEmail.focus();
+    return;
+  }
+
+  try {
+    const { error } = await authClient.auth.resetPasswordForEmail(email, {
+      redirectTo: "https://suu-fan-shop.pages.dev"
+    });
+
+    if (error) throw error;
+
+    showMessage("Password reset link sent! Please check your email.", true);
+
+  } catch (error) {
+    showMessage(error.message);
+  }
+});
+
 
 authForm.addEventListener("submit", async (event) => {
   event.preventDefault();
