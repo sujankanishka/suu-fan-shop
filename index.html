@@ -144,6 +144,24 @@
       <h2 id="member-coins">0 SUU COIN</h2>
       <button type="button" id="auth-logout">Logout</button>
     </div>
+    <div id="reset-panel" hidden>
+  <h2>Reset Your Password</h2>
+
+  <form id="reset-form">
+    <label>New Password</label>
+    <input id="new-password" type="password"
+      minlength="8" required
+      placeholder="Enter new password">
+
+    <label>Confirm Password</label>
+    <input id="confirm-password" type="password"
+      minlength="8" required
+      placeholder="Confirm new password">
+
+    <button type="submit">Save New Password</button>
+    <p id="reset-message"></p>
+  </form>
+</div>
   </div>
 </section>
 
@@ -492,6 +510,37 @@ document.getElementById("auth-logout").addEventListener("click", async () => {
   showMessage("You have logged out successfully.", true);
   authForm.reset();
   setLoginMode(false);
+});
+
+const resetForm = document.getElementById("reset-form");
+
+resetForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const password = document.getElementById("new-password").value;
+  const confirmPassword = document.getElementById("confirm-password").value;
+  const resetMessage = document.getElementById("reset-message");
+
+  if (password !== confirmPassword) {
+    resetMessage.textContent = "Passwords do not match!";
+    return;
+  }
+
+  try {
+    const { error } = await authClient.auth.updateUser({
+      password: password
+    });
+
+    if (error) throw error;
+
+    resetMessage.textContent = "Password updated successfully!";
+    resetMessage.style.color = "#4ade80";
+    resetForm.reset();
+
+  } catch (error) {
+    resetMessage.textContent = error.message;
+    resetMessage.style.color = "#f87171";
+  }
 });
 
 async function initializeAuth() {
