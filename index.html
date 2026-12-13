@@ -335,7 +335,8 @@ function setLoginMode(login) {
 
   authTitle.textContent = login ? "Login" : "Create Account";
   authSubmit.textContent = login ? "Login" : "Create Account";
-  authName.parentElement.style.display = login ? "none" : "block";
+  authName.style.display = login ? "none" : "block";
+  authName.previousElementSibling.style.display = login ? "none" : "block";
   authName.required = !login;
 
   authSwitch.firstChild.textContent = login
