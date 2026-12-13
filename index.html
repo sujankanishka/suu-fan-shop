@@ -543,15 +543,20 @@ resetForm.addEventListener("submit", async (event) => {
   }
 });
 
-const resetHash = window.location.hash;
 
-if (resetHash === "#reset-password") {
-  document.getElementById("auth-form").hidden = true;
-  document.getElementById("auth-switch").hidden = true;
-  document.getElementById("forgot-password").hidden = true;
-  document.getElementById("member-panel").hidden = true;
-  document.getElementById("reset-panel").hidden = false;
-}
+let passwordRecoveryActive = false;
+
+authClient.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY" && session) {
+    passwordRecoveryActive = true;
+
+    document.getElementById("auth-form").hidden = true;
+    document.getElementById("auth-switch").hidden = true;
+    document.getElementById("forgot-password").hidden = true;
+    document.getElementById("member-panel").hidden = true;
+    document.getElementById("reset-panel").hidden = false;
+  }
+});
 
 async function initializeAuth() {
   const { data, error } = await authClient.auth.getSession();
