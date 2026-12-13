@@ -103,18 +103,89 @@
       </div>
     </section>
 
-    <section class="account-section" id="account">
-      <div>
-        <p class="eyebrow">MEMBER AREA</p>
-        <h2>Your rewards, in one place.</h2>
-        <p>
-          Customer login, live coin balance, redemption and delivery tracking
-          will be activated in the next development stage.
-        </p>
-      </div>
 
-      <span class="coming">ACCOUNT FEATURES COMING NEXT</span>
-    </section>
+<section class="account-section" id="account">
+  <div class="account-info">
+    <p class="eyebrow">MEMBER AREA</p>
+    <h2>Your rewards, in one place.</h2>
+    <p>Create your account to access your SUU FAN SHOP rewards.</p>
+  </div>
+
+  <div class="account-form">
+    <h2 id="auth-title">Create Account</h2>
+
+    <form id="auth-form">
+      <label for="auth-name">Your Name</label>
+      <input id="auth-name" type="text" placeholder="Enter your name" required>
+
+      <label for="auth-email">Email Address</label>
+      <input id="auth-email" type="email" placeholder="Enter your email" required>
+
+      <label for="auth-password">Password</label>
+      <input id="auth-password" type="password" placeholder="Minimum 8 characters" minlength="8" required>
+
+      <button type="submit" id="auth-submit">Create Account</button>
+    </form>
+
+    <p id="auth-message" role="status"></p>
+
+    <p id="auth-switch">
+      Already have an account?
+      <button type="button" id="auth-toggle">Login</button>
+    </p>
+
+    <div id="member-panel" hidden>
+      <h3>Welcome!</h3>
+      <p id="member-email"></p>
+      <p>Your SUU COIN Balance</p>
+      <h2 id="member-coins">0 SUU COIN</h2>
+      <button type="button" id="auth-logout">Logout</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.account-form {
+  background: var(--panel, #19243a);
+  padding: 25px;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 430px;
+}
+.account-form label {
+  display: block;
+  margin: 14px 0 6px;
+}
+.account-form input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #39465e;
+  background: #0b1020;
+  color: white;
+}
+.account-form button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 14px;
+}
+#auth-submit, #auth-logout {
+  width: 100%;
+  background: #e9b95b;
+  color: #111827;
+  font-weight: bold;
+}
+#auth-message {
+  overflow-wrap: anywhere;
+}
+#auth-toggle {
+  background: transparent;
+  color: #e9b95b;
+}
+</style>
+
 
   </main>
 
@@ -234,6 +305,174 @@
 
     loadProducts();
   </script>
+
+<script>
+const authClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+let loginMode = false;
+
+const authForm = document.getElementById("auth-form");
+const authName = document.getElementById("auth-name");
+const authEmail = document.getElementById("auth-email");
+const authPassword = document.getElementById("auth-password");
+const authTitle = document.getElementById("auth-title");
+const authSubmit = document.getElementById("auth-submit");
+const authMessage = document.getElementById("auth-message");
+const authToggle = document.getElementById("auth-toggle");
+const authSwitch = document.getElementById("auth-switch");
+const memberPanel = document.getElementById("member-panel");
+
+function showMessage(message, success = false) {
+  authMessage.textContent = message;
+  authMessage.style.color = success ? "#4ade80" : "#f87171";
+}
+
+function setLoginMode(login) {
+  loginMode = login;
+
+  authTitle.textContent = login ? "Login" : "Create Account";
+  authSubmit.textContent = login ? "Login" : "Create Account";
+  authName.parentElement.style.display = login ? "none" : "block";
+  authName.required = !login;
+
+  authSwitch.firstChild.textContent = login
+    ? "Don't have an account? "
+    : "Already have an account? ";
+
+  authToggle.textContent = login ? "Register" : "Login";
+  showMessage("");
+}
+
+authToggle.addEventListener("click", () => {
+  setLoginMode(!loginMode);
+});
+
+authForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  authSubmit.disabled = true;
+  authSubmit.textContent = "Please wait...";
+  showMessage("");
+
+  try {
+    const email = authEmail.value.trim();
+    const password = authPassword.value;
+
+    if (loginMode) {
+      const { error } = await authClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      showMessage("Login successful!", true);
+    } else {
+      const name = authName.value.trim();
+
+      const { data, error } = await authClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            display_name: name
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        showMessage("Account created successfully!", true);
+      } else {
+        showMessage(
+          "Account created! Please check your email and confirm your account.",
+          true
+        );
+      }
+    }
+
+  } catch (error) {
+    showMessage(error.message);
+  } finally {
+    authSubmit.disabled = false;
+    authSubmit.textContent = loginMode ? "Login" : "Create Account";
+  }
+});
+
+async function updateMemberPanel(session) {
+  if (!session) {
+    memberPanel.hidden = true;
+    authForm.hidden = false;
+    authSwitch.hidden = false;
+    return;
+  }
+
+  authForm.hidden = true;
+  authSwitch.hidden = true;
+  memberPanel.hidden = false;
+
+  document.getElementById("member-email").textContent =
+    session.user.email || "";
+
+  const { data, error } = await authClient
+    .from("profiles")
+    .select("display_name, suu_coin")
+    .eq("id", session.user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Profile loading error:", error);
+    document.getElementById("member-coins").textContent =
+      "Balance unavailable";
+    return;
+  }
+
+  const name = data?.display_name ||
+    session.user.user_metadata?.display_name ||
+    "Member";
+
+  memberPanel.querySelector("h3").textContent = "Welcome, " + name + "!";
+
+  document.getElementById("member-coins").textContent =
+    Number(data?.suu_coin || 0).toLocaleString() + " SUU COIN";
+}
+
+document.getElementById("auth-logout").addEventListener("click", async () => {
+  const { error } = await authClient.auth.signOut({ scope: "local" });
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  showMessage("You have logged out successfully.", true);
+  authForm.reset();
+  setLoginMode(false);
+});
+
+async function initializeAuth() {
+  const { data, error } = await authClient.auth.getSession();
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  await updateMemberPanel(data.session);
+
+  authClient.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
+      updateMemberPanel(session);
+    }
+  });
+}
+
+initializeAuth();
+</script>
 
 </body>
 </html>
