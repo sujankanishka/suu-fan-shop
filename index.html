@@ -298,6 +298,12 @@
             "🪙 " + Number(product.coin_price).toLocaleString() + " SUU COIN";
 
           info.append(tag, title, price, coin);
+          const redeemBtn = document.createElement("button");
+redeemBtn.className = "redeem-btn";
+redeemBtn.textContent = "REDEEM NOW";
+redeemBtn.disabled = true;
+redeemBtn.textContent = "Checking...";
+info.appendChild(redeemBtn);
 
           if (Number(product.stock) <= 0) {
             const stock = document.createElement("p");
