@@ -304,6 +304,40 @@ redeemBtn.textContent = "REDEEM NOW";
 redeemBtn.disabled = true;
 redeemBtn.textContent = "Checking...";
 info.appendChild(redeemBtn);
+          redeemBtn.addEventListener("click", async () => {
+  if (!currentSession || !currentLiveStatus) return;
+
+  const confirmed = confirm(
+    `Redeem ${product.name} for ${product.coin_price} SUU COIN?`
+  );
+
+  if (!confirmed) return;
+
+  redeemBtn.disabled = true;
+  redeemBtn.textContent = "Processing...";
+
+  try {
+    const { data, error } = await authClient.rpc(
+      "redeem_product",
+      { p_product_id: product.id }
+    );
+
+    if (error) throw error;
+
+    const result = Array.isArray(data) ? data[0] : data;
+
+    alert(
+      `Successfully redeemed ${result.product_name}!`
+    );
+
+    await loadProducts();
+    await updateMemberPanel(currentSession);
+
+  } catch (error) {
+    alert("Redeem failed: " + error.message);
+    updateRedeemButtons();
+  }
+});
 
           if (Number(product.stock) <= 0) {
             const stock = document.createElement("p");
