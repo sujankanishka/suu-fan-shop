@@ -483,7 +483,7 @@ document.getElementById("forgot-password").addEventListener("click", async () =>
 
   try {
     const { error } = await authClient.auth.resetPasswordForEmail(email, {
-      redirectTo: "https://suu-fan-shop.pages.dev/#reset-password"
+      redirectTo: "https://suu-fan-shop.pages.dev/"
     });
 
     if (error) throw error;
