@@ -341,6 +341,30 @@ const authClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
+  let currentLiveStatus = false;
+let currentSession = null;
+
+function updateRedeemButtons() {
+  document.querySelectorAll(".redeem-btn").forEach(button => {
+    const card = button.closest(".product");
+    const outOfStock =
+      card?.querySelector(".note")?.textContent === "Out of stock";
+
+    if (outOfStock) {
+      button.disabled = true;
+      button.textContent = "OUT OF STOCK";
+    } else if (!currentLiveStatus) {
+      button.disabled = true;
+      button.textContent = "LIVE OFF";
+    } else if (!currentSession) {
+      button.disabled = true;
+      button.textContent = "LOGIN TO REDEEM";
+    } else {
+      button.disabled = false;
+      button.textContent = "REDEEM NOW";
+    }
+  });
+}
   async function loadLiveStatus() {
   const statusElement = document.getElementById("live-status");
 
@@ -353,13 +377,17 @@ const authClient = window.supabase.createClient(
 
     if (error) throw error;
 
-    if (data.is_live) {
-      statusElement.textContent = "🔴 SUU LIVE IS ON — Redeem is available!";
-      statusElement.style.color = "#8de0b0";
-    } else {
-      statusElement.textContent = "⚫ SUU LIVE IS OFF — Redeem is closed.";
-      statusElement.style.color = "#a8b2c6";
-    }
+    currentLiveStatus = data.is_live;
+
+if (data.is_live) {
+  statusElement.textContent = "🔴 SUU LIVE IS ON — Redeem is available!";
+  statusElement.style.color = "#8de0b0";
+} else {
+  statusElement.textContent = "⚫ SUU LIVE IS OFF — Redeem is closed.";
+  statusElement.style.color = "#a8b2c6";
+}
+
+updateRedeemButtons();
   } catch (error) {
     console.error("Live status error:", error);
     statusElement.textContent = "Unable to check YouTube Live status.";
@@ -496,6 +524,8 @@ if (
 });
 
 async function updateMemberPanel(session) {
+  currentSession = session;
+updateRedeemButtons();
   if (!session) {
     memberPanel.hidden = true;
     authForm.hidden = false;
