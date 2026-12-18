@@ -335,6 +335,33 @@ const authClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
+  async function loadLiveStatus() {
+  const statusElement = document.getElementById("live-status");
+
+  try {
+    const { data, error } = await authClient
+      .from("shop_settings")
+      .select("is_live")
+      .eq("id", 1)
+      .single();
+
+    if (error) throw error;
+
+    if (data.is_live) {
+      statusElement.textContent = "🔴 SUU LIVE IS ON — Redeem is available!";
+      statusElement.style.color = "#8de0b0";
+    } else {
+      statusElement.textContent = "⚫ SUU LIVE IS OFF — Redeem is closed.";
+      statusElement.style.color = "#a8b2c6";
+    }
+  } catch (error) {
+    console.error("Live status error:", error);
+    statusElement.textContent = "Unable to check YouTube Live status.";
+  }
+}
+
+loadLiveStatus();
+setInterval(loadLiveStatus, 60000);
 
 let loginMode = false;
 
