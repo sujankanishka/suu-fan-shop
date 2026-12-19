@@ -657,6 +657,15 @@ authClient.auth.onAuthStateChange((event, session) => {
     document.getElementById("forgot-password").hidden = true;
     document.getElementById("member-panel").hidden = true;
     document.getElementById("reset-panel").hidden = false;
+
+    return;
+  }
+
+  if (
+    (event === "SIGNED_IN" || event === "SIGNED_OUT") &&
+    !passwordRecoveryActive
+  ) {
+    setTimeout(() => updateMemberPanel(session), 0);
   }
 });
 
@@ -668,15 +677,12 @@ async function initializeAuth() {
     return;
   }
 
-  await updateMemberPanel(data.session);
-
-  authClient.auth.onAuthStateChange((event, session) => {
-    if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
-      updateMemberPanel(session);
-    }
-  });
+  if (!passwordRecoveryActive) {
+    await updateMemberPanel(data.session);
+  }
 }
 
+initializeAuth();
 initializeAuth();
 </script>
 
