@@ -145,6 +145,42 @@
       <p id="member-email"></p>
       <p>Your SUU COIN Balance</p>
       <h2 id="member-coins">0 SUU COIN</h2>
+      <hr>
+
+<h3>My Delivery Details</h3>
+
+<form id="profile-form">
+
+  <label for="profile-name">Full Name</label>
+  <input
+    id="profile-name"
+    type="text"
+    placeholder="Enter your full name"
+    required
+  >
+
+  <label for="profile-phone">Phone Number</label>
+  <input
+    id="profile-phone"
+    type="tel"
+    placeholder="Enter your phone number"
+    required
+  >
+
+  <label for="profile-address">Delivery Address</label>
+  <textarea
+    id="profile-address"
+    placeholder="Enter your full delivery address"
+    required
+  ></textarea>
+
+  <button type="submit" id="save-profile">
+    Save Profile
+  </button>
+
+  <p id="profile-message"></p>
+
+</form>
       <button type="button" id="auth-logout">Logout</button>
     </div>
     <div id="reset-panel" hidden>
@@ -580,7 +616,7 @@ updateRedeemButtons();
 
   const { data, error } = await authClient
     .from("profiles")
-    .select("display_name, suu_coin")
+    .select("display_name, suu_coin, phone, address")
     .eq("id", session.user.id)
     .maybeSingle();
 
@@ -596,6 +632,14 @@ updateRedeemButtons();
     "Member";
 
   memberPanel.querySelector("h3").textContent = "Welcome, " + name + "!";
+  document.getElementById("profile-name").value =
+  data?.display_name || "";
+
+document.getElementById("profile-phone").value =
+  data?.phone || "";
+
+document.getElementById("profile-address").value =
+  data?.address || "";
 
   document.getElementById("member-coins").textContent =
     Number(data?.suu_coin || 0).toLocaleString() + " SUU COIN";
@@ -613,7 +657,50 @@ document.getElementById("auth-logout").addEventListener("click", async () => {
   authForm.reset();
   setLoginMode(false);
 });
+const profileForm = document.getElementById("profile-form");
 
+profileForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const saveButton = document.getElementById("save-profile");
+  const profileMessage = document.getElementById("profile-message");
+
+  const name = document.getElementById("profile-name").value.trim();
+  const phone = document.getElementById("profile-phone").value.trim();
+  const address = document.getElementById("profile-address").value.trim();
+
+  if (!currentSession) {
+    profileMessage.textContent = "Please login first.";
+    return;
+  }
+
+  saveButton.disabled = true;
+  saveButton.textContent = "Saving...";
+
+  try {
+    const { error } = await authClient
+      .from("profiles")
+      .update({
+        display_name: name,
+        phone: phone,
+        address: address
+      })
+      .eq("id", currentSession.user.id);
+
+    if (error) throw error;
+
+    profileMessage.textContent = "Profile saved successfully!";
+    profileMessage.style.color = "#4ade80";
+
+  } catch (error) {
+    profileMessage.textContent = error.message;
+    profileMessage.style.color = "#f87171";
+
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = "Save Profile";
+  }
+});
 const resetForm = document.getElementById("reset-form");
 
 resetForm.addEventListener("submit", async (event) => {
@@ -695,7 +782,6 @@ async function initializeAuth() {
   }
 }
 
-initializeAuth();
 initializeAuth();
 </script>
 
