@@ -638,6 +638,13 @@ resetForm.addEventListener("submit", async (event) => {
     resetMessage.textContent = "Password updated successfully!";
     resetMessage.style.color = "#4ade80";
     resetForm.reset();
+    passwordRecoveryActive = false;
+
+document.getElementById("reset-panel").hidden = true;
+
+const { data: sessionData } = await authClient.auth.getSession();
+
+await updateMemberPanel(sessionData.session);
 
   } catch (error) {
     resetMessage.textContent = error.message;
@@ -657,6 +664,12 @@ authClient.auth.onAuthStateChange((event, session) => {
     document.getElementById("forgot-password").hidden = true;
     document.getElementById("member-panel").hidden = true;
     document.getElementById("reset-panel").hidden = false;
+    setTimeout(() => {
+  document.getElementById("reset-panel").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}, 300);
 
     return;
   }
